@@ -64,6 +64,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-red-900/20 to-slate-900 p-8">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Illustrative fire events; no satellite imagery, sensor feed, official alerts or emergency monitoring. <button type="button" onClick={() => setIsMonitoring(v => !v)} aria-pressed={!isMonitoring}>{isMonitoring ? 'Pause simulation' : 'Resume simulation'}</button></div>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}

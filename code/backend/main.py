@@ -3,14 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
 import random
-from datetime import datetime
+from datetime import datetime, timedelta
 
 app = FastAPI(title="SkyWatch API", version="1.0.0")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -40,7 +47,7 @@ class Alert(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "SkyWatch API - Satellite Wildfire Detection", "version": "1.0.0"}
+    return {"message": "SkyWatch API - Satellite Wildfire Detection (synthetic demo)", "version": "1.0.0"}
 
 @app.get("/health")
 async def health():
@@ -69,7 +76,7 @@ async def get_satellite_status():
         active=True,
         coverage=random.uniform(80, 95),
         last_scan=datetime.now().isoformat(),
-        next_scan=(datetime.now().timestamp() + 600).__str__(),
+        next_scan=(datetime.now() + timedelta(minutes=10)).isoformat(),
         satellite_id="SAT-2024-001"
     )
 
@@ -101,12 +108,13 @@ async def get_statistics():
 
 @app.post("/api/detections/{detection_id}/acknowledge")
 async def acknowledge_detection(detection_id: int):
+    await get_detection(detection_id)
     return {
-        "message": "Detection acknowledged",
+        "message": "Demo acknowledgement only; not persisted",
         "detection_id": detection_id,
         "acknowledged_at": datetime.now().isoformat()
     }
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)

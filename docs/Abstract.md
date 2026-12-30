@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Illustrative fire events; no satellite imagery, sensor feed, official alerts or emergency monitoring. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # SkyWatch - Satellite Imagery Analysis for Wildfire Detection
 
 ## Overview
